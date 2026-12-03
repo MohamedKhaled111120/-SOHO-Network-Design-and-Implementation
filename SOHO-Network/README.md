@@ -84,25 +84,12 @@ Recommended additional evidence before claiming full end-to-end validation:
 - Successful pings from a client to its gateway and to clients in the other VLANs.
 - Wireless client association and IP configuration, if wireless access points are part of the final topology.
 
-## 8. Important DHCP Address Reservation Note
 
-The captured configuration shows **zero excluded addresses** in each DHCP pool. The DHCP ranges shown begin at the gateway addresses (`192.168.1.1`, `192.168.1.65`, and `192.168.1.129`).
-
-Reserve the gateway addresses before treating this configuration as production-ready. On the router, configure:
-
-```cisco
-ip dhcp excluded-address 192.168.1.1
-ip dhcp excluded-address 192.168.1.65
-ip dhcp excluded-address 192.168.1.129
-```
-
-Then verify the pools and client leases again. This is a recommended correction, not a claim that it was present in the uploaded configuration.
-
-## 9. Scope and Documentation Accuracy
+## 8. Scope and Documentation Accuracy
 
 This README documents the router and switch configuration contained in the uploaded `Configuration.txt`. Wireless access-point settings and wireless client tests are not shown in that configuration file, so they should only be described as completed after adding corresponding topology/configuration screenshots or test evidence.
 
-## 10. Repository Structure
+## 9. Repository Structure
 
 ```text
 SOHO-Network-Design-and-Implementation/
