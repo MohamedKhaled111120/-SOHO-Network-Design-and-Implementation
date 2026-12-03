@@ -1,0 +1,35 @@
+! Extracted from the supplied Configuration.txt
+! Router-on-a-Stick subinterfaces
+interface GigabitEthernet0/0
+ no ip address
+!
+interface GigabitEthernet0/0.5
+ encapsulation dot1Q 5
+ ip address 192.168.1.1 255.255.255.192
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.1.65 255.255.255.192
+!
+interface GigabitEthernet0/0.15
+ encapsulation dot1Q 15
+ ip address 192.168.1.129 255.255.255.192
+!
+! DHCP pools
+ip dhcp pool Admin-Pool
+ network 192.168.1.0 255.255.255.192
+ default-router 192.168.1.1
+ dns-server 192.168.1.1
+ domain-name Admin.com
+!
+ip dhcp pool HR-Pool
+ network 192.168.1.64 255.255.255.192
+ default-router 192.168.1.65
+ dns-server 192.168.1.65
+ domain-name Finance.com
+!
+ip dhcp pool Recption-Pool
+ network 192.168.1.128 255.255.255.192
+ default-router 192.168.1.129
+ dns-server 192.168.1.129
+ domain-name Recption.com
